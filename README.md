@@ -6,47 +6,44 @@
 
 I build real-world software projects focused on **AI, media processing, backend development, full-stack web applications, and Linux/Windows tooling**.
 
-My projects range from production web applications to local AI-powered video and audio processing tools.
+My projects range from production web applications to local AI-powered video, audio, and streaming safety tools.
 
 ---
 
 ## 🚀 Featured Projects
 
-### 🔊 Bad Word Beep
+### 🛡️ Streamer Censoring Multitool (SCM)
 
-**Local Greek + English microphone censor for Windows and OBS**
+**Local Windows & OBS pre-moderation suite for live streamers**
 
-Bad Word Beep is an experimental Windows desktop application for streamers. It listens to a microphone locally using Greek and English Vosk speech-recognition models, detects words defined by the user, and replaces matched words with a beep in a delayed audio feed sent to OBS through VB-CABLE.
+Streamer Censoring Multitool (SCM) is an experimental Windows desktop safety utility that evolved from **Bad Word Beep** into a multi-module streaming guard. It combines local Greek and English speech recognition, desktop/music audio monitoring, webcam vision detection, and a v1.1 **Screen / Game Guard** with OBS WebSocket automation to help protect live streams from accidental profanity, weapons, drugs/substances, and explicit exposure.
 
-The application is built for privacy-focused local processing: it runs on CPU, does not require a cloud transcription account, and does not intentionally upload microphone audio.
+Built for local-first processing: speech, audio, webcam, and desktop screen frames are processed locally on the user's PC without requiring a cloud transcription account or intentionally uploading user media.
 
 **Features:**
-- Local Greek and English speech recognition
-- Editable bad-word list
-- Configurable audio delay and beep volume
-- Vosk-powered offline speech recognition
-- OBS-ready audio routing through VB-CABLE
-- Windows desktop interface
-- Packaged Windows installer
-- Local activity logs for recognized words, beeps, and recognition lag
-- Safety-focused test workflow using local OBS recordings
+- Local Greek (`el`), English (`en`), and mixed (`both`) Vosk speech recognition with editable UTF-8 word lists (`bad_words_el.txt`, `bad_words_en.txt`, `bad_words_greeklish.txt`)
+- Configurable safety delay, beep volume, optional muting of unanalyzed audio, and optional AI audio keyword detection (`keyword_v4`)
+- **Screen / Game Guard (v1.1):** captures desktop monitor frames (`mss`) and detects guns/weapons, drugs/substances, and NSFW exposure (`NudeNet`) with persistence timers (`Alert after (s)`)
+- **Webcam Vision Guard:** monitors OBS camera sources or local webcams for restricted items/smoke and exposure
+- OBS WebSocket v5 integration (`obsws-python`) to auto-create/toggle `Blur` filters on target sources (such as `Webcam` and `Display Capture`) and mute audio sources
+- Live safety score telemetry, 60-second profanity rate tracking, and local CSV session logs
+- Packaged Windows installer (`SCM-Setup.exe`) and standalone build (`SCM.exe` + `SCM-Models.exe`)
 
 **Technologies & concepts:**
 - Python
 - Tkinter desktop GUI
-- Vosk speech recognition
-- Real-time audio processing
-- SoundDevice
-- NumPy and SciPy
-- OBS Studio integration
+- Vosk & XLS-R speech/audio processing
+- Ultralytics YOLOE & NudeNet
+- OpenCV & `mss` screen capture
+- SoundDevice & WASAPI loopback
+- OBS Studio & OBS WebSocket (`obsws-python`)
 - VB-CABLE audio routing
-- PyInstaller
-- Inno Setup
-- Windows application packaging
-- GitHub Releases
+- PyInstaller & Inno Setup
+- Windows application packaging & GitHub Releases
 
-> This project is experimental and is not a guaranteed profanity filter. It can miss words, beep innocent speech, or recognize a word after it has already played.
+> This project is experimental and is not a guaranteed content-safety or ban-prevention filter. It can miss detections, trigger false beeps or blurs, or react late. Always test with a local OBS recording before streaming.
 
+🌐 [SCM Website](https://scm.tsilisf1coffeeshop.org/)  
 🔗 [View project](https://github.com/Intzevidis7/BadWordBEEP)
 
 ---
@@ -136,6 +133,7 @@ A Python-based media-processing project focused on automatically generating subt
 ### Programming languages
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![C++](https://img.shields.io/badge/C++-00599C?style=flat&logo=c%2B%2B&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![SQL](https://img.shields.io/badge/SQL-336791?style=flat&logo=postgresql&logoColor=white)
@@ -148,16 +146,15 @@ A Python-based media-processing project focused on automatically generating subt
 - Local LLMs
 - Ollama
 - Speech recognition
-- Vosk
-- Whisper
+- Vosk & Whisper
+- Computer vision (Ultralytics YOLOE, NudeNet)
 - AI-powered automation
 - Natural-language processing
 - Automated content analysis
 
 ### Backend and web
 
-- PHP
-- MySQL
+- PHP & MySQL
 - REST APIs
 - Authentication systems
 - Database design
@@ -168,23 +165,20 @@ A Python-based media-processing project focused on automatically generating subt
 
 ### Media and systems
 
-- FFmpeg
-- Audio processing
-- Video processing
+- FFmpeg & OpenCV
+- Screen capture (`mss`)
+- Audio & video processing
 - Subtitle generation
-- OBS Studio
+- OBS Studio & OBS WebSocket
 - VB-CABLE audio routing
 - Windows desktop applications
-- Linux
-- Windows
+- Linux & Windows
 - Shell scripting
 
 ### Tools and infrastructure
 
-- Git
-- GitHub
-- PyInstaller
-- Inno Setup
+- Git & GitHub
+- PyInstaller & Inno Setup
 - Docker
 - Cloudflare
 - cPanel
@@ -208,7 +202,7 @@ I'm particularly interested in projects that combine software engineering with p
 
 Areas I'm interested in include:
 
-- 🤖 Artificial Intelligence
+- 🤖 Artificial Intelligence & Computer Vision
 - 💻 Backend Engineering
 - 🌐 Full-Stack Development
 - 🎬 AI and Media Processing
